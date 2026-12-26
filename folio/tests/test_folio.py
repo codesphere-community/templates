@@ -298,6 +298,28 @@ class Editions(unittest.TestCase):
                 build(self.root, mode="local")
         self.assertEqual((self.out / "es/index.html").read_bytes(), old)
 
+    def test_imported_metadata_uses_case_insensitive_names_and_rel_tokens(self):
+        links = """
+            <link rel=" CANONICAL " href="https://old.example/">
+            <link rel="Alternate" hreflang="fr" href="https://old.example/fr/">
+            <link rel="alternate stylesheet" hreflang="en" href="/assets/theme.css" title="Test">
+            <link rel="alternate" hreflang="en" type="application/rss+xml" href="/feed.xml">
+        """
+        source = self.page.read_text().replace('name="description" content="Demo"',
+                                               'name="Description" content="Field notes"')
+        self.page.write_text(source.replace("</head>", links + "</head>"))
+        for origin in ("", "https://blog.example"):
+            with self.subTest(origin=origin):
+                build(self.root, origin=origin)
+                doc = self.read("de")
+                hrefs = doc.xpath("//head/link/@href")
+                self.assertFalse(any(h.startswith("https://old.example/") for h in hrefs))
+                self.assertIn("/assets/theme.css", hrefs)
+                self.assertIn("/feed.xml", hrefs)
+                self.assertEqual(doc.xpath("//link[@rel='canonical']/@href"),
+                                 [origin + "/de/"] if origin else [])
+                self.assertEqual(doc.xpath("//meta[@name='Description']/@content"), ["Feldnotizen"])
+
     def test_old_metadata_is_replaced_and_new_editions_remove_obsolete_routes(self):
         old = '<link rel="canonical" href="https://old.example/">'
         self.page.write_text(self.page.read_text().replace("</head>", old + "</head>"))

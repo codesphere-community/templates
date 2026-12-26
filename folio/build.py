@@ -28,7 +28,7 @@ def slots(element):
             yield element, name, element.get(name)
     if "data-language-switch" in element.attrib:
         return
-    if element.tag == "meta" and element.get("name") == "description" and element.get("content"):
+    if element.tag == "meta" and element.get("name", "").lower() == "description" and element.get("content"):
         yield element, "content", element.get("content")
     if element.text and element.text.strip():
         yield element, "text", element.text
@@ -62,8 +62,14 @@ def render(original, route, lang, labels, words, origin, preview, routes):
             anchor.set("href", urlunsplit(("", "", "/" + lang + path, url.query, url.fragment)))
 
     head = doc.find("head")
-    for old in head.xpath('link[@rel="canonical" or (@rel="alternate" and @hreflang)]'):
-        head.remove(old)
+    # HTML rel keywords are case-insensitive. Feeds and styles can also be alternates.
+    for old in head.findall("link"):
+        rel = old.get("rel", "").lower().split()
+        media_type = old.get("type", "").partition(";")[0].strip().lower()
+        edition = ("alternate" in rel and "hreflang" in old.attrib and "stylesheet" not in rel
+                   and media_type in {"", "text/html", "application/xhtml+xml"})
+        if "canonical" in rel or edition:
+            head.remove(old)
     links = {code: f"/{code}{route}" for code in labels}
     if preview:
         etree.SubElement(head, "meta", name="robots", content="noindex")

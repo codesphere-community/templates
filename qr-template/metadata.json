@@ -1,0 +1,10 @@
+{
+  "Workspace": "micro",
+  "Links": {
+    "Deployment article": "https://github.com/deveshreddyp/templates/blob/feat/daymark-qr/qr-template/DEPLOYMENT.md",
+    "Codesphere CI": "https://docs.codesphere.com/workspace-toolkit/deployment/configuring-ci-pipeline"
+  },
+  "Categories": ["Python", "AI", "FastAPI"],
+  "Contributors": ["deveshreddyp"],
+  "Title": "Daymark – Self-hosted AI QR studio"
+}

@@ -1,0 +1,12 @@
+prepare:
+  steps:
+    - name: Locate Python 3.12
+      command: command -v python3.12 || nix-env -iA nixpkgs.python312
+    - name: Install, test and publish language editions
+      command: sh prepare.sh
+test:
+  steps: []
+run:
+  steps:
+    - name: Serve static editions
+      command: .venv/bin/python -m uvicorn serve:app --factory --host 0.0.0.0 --port 3000

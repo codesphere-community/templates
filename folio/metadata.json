@@ -1,0 +1,11 @@
+{
+  "Workspace": "micro",
+  "Links": {
+    "Build guide": "https://github.com/deveshreddyp/templates/blob/feat/folio-editions/folio/ARTICLE.md",
+    "LibreTranslate": "https://docs.libretranslate.com/guides/installation/",
+    "Codesphere pipeline": "https://docs.codesphere.com/workspace-toolkit/deployment/configuring-ci-pipeline"
+  },
+  "Categories": ["Python", "Translation", "SEO"],
+  "Contributors": ["deveshreddyp"],
+  "Title": "Folio | Multilingual static publishing with LibreTranslate"
+}

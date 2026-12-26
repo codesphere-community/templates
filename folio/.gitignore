@@ -1,0 +1,7 @@
+.venv/
+.translator/
+.translations.sqlite3*
+public/
+__pycache__/
+*.py[cod]
+.env

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>One story, three languages | Folio</title>
+  <meta name="description" content="Publish a multilingual blog on Codesphere with LibreTranslate, a translation cache and a language switch that works without JavaScript.">
+  <link rel="stylesheet" href="/assets/folio.css">
+  <link rel="icon" href="/assets/mark.svg">
+</head>
+<body>
+  <header id="top">
+    <a class="brand" href="/" translate="no"><img src="/assets/mark.svg" width="34" height="34" alt="">Folio</a>
+    <nav data-language-switch aria-label="Language"></nav>
+  </header>
+  <main>
+    <article>
+      <div class="hero">
+        <div>
+          <p class="kicker">Field notes <span translate="no"> / 01</span></p>
+          <h1>One story, three languages.</h1>
+          <p class="intro">Try another edition above. Each language has a permanent link you can share, bookmark or read without JavaScript.</p>
+          <a class="jump" href="#recipe">How it works</a>
+        </div>
+        <img class="art" src="/assets/editions.svg" alt="Three illustrated postcards showing the same landscape in different colors" width="540" height="454">
+      </div>
+      <div class="article" id="recipe">
+        <aside>
+          <h2>In this guide</h2>
+          <a href="#compile">Build once</a>
+          <a href="#publish">Publish the editions</a>
+          <a href="#revise">Fix a phrase</a>
+        </aside>
+        <div class="story">
+          <h2 id="compile">Translate on the editor’s clock</h2>
+          <p>A reader in Madrid should not have to wait for a translation model to start. With Folio, the editor pays that cost once, when publishing. A visitor gets a finished HTML page.</p>
+          <p>The included editions use bundled sample copy. For a new post, put an English HTML file in the pages directory and add this language switch where you want it to appear.</p>
+          <pre><code>&lt;nav data-language-switch aria-label="Language"&gt;&lt;/nav&gt;</code></pre>
+          <p>Folio collects the text and page descriptions, skips code, and sends only new phrases to a private LibreTranslate service. It writes the translated words back as text, so links and layout stay in place.</p>
+          <h2 id="publish">Separate the build from the visit</h2>
+          <p>Import the template into Codesphere. Set the public origin to your own domain and select local mode for machine translation. The example below uses a placeholder domain.</p>
+          <pre><code>MODE=local
+LANGUAGES=de,es
+PUBLIC_ORIGIN=https://journal.example</code></pre>
+          <p>Run the prepare stage to test the template and build each edition. LibreTranslate runs on loopback while the missing translations are being generated. The run stage serves only the published files on port 3000.</p>
+          <p>Open the German URL directly and inspect its source. The page has its own canonical URL and links to the English and Spanish versions. The sitemap lists all three addresses.</p>
+          <h2 id="revise">Keep the words you chose</h2>
+          <p>Imagine a model translates the name of your column as a technical term. Add the original phrase and your preferred wording to the corrections file, then rebuild. The correction takes precedence over the cache.</p>
+          <pre><code>{"de": {"Field notes": "Feldnotizen"}}</code></pre>
+          <p>Use the HTML translate attribute to leave a product name untouched. Check your published pages with a fluent reader before inviting search engines to index them.</p>
+          <a class="back" href="#top">Back to the editions</a>
+        </div>
+      </div>
+    </article>
+  </main>
+  <footer><strong translate="no">Folio</strong><span>Built for Codesphere</span></footer>
+</body>
+</html>

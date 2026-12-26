@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daymark · QR studio</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#16372f;--line:#bbc9bf;--soft:#eff3e9;--accent:#dafa8e}
+body{margin:0;background:#faf9f3;color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main,header,footer{width:min(1060px,90%);margin:auto}
+header,footer,.row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{padding:20px 0;border-bottom:1px solid var(--line)}
+strong{letter-spacing:-.06em;font-size:25px;font-weight:800}
+strong::before{content:"";display:inline-block;width:25px;height:15px;border-radius:30px 30px 0 0;background:#ffa275;margin:0 9px 0 0;border-bottom:4px solid var(--ink)}
+small,label,legend,.link{font-weight:600;font-size:14px}
+main{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center;padding:40px 0}
+h1{font:normal clamp(42px,5.1vw,67px)/1 Georgia,serif;letter-spacing:-.055em;margin:6px 0 14px}
+p{margin:0 0 24px;max-width:44ch}
+label,legend{display:block;margin:0 0 7px}
+fieldset{min-width:0;margin:20px 0;padding:0;border:0}
+.row>*{flex:1}
+input,button,.link{font:inherit;color:inherit;background:white;min-width:0;padding:12px;border-radius:10px;border:1px solid var(--line)}
+input{width:100%}
+input:focus,button:focus-visible,a:focus-visible{outline:3px solid #008264;outline-offset:3px}
+button,.link{cursor:pointer;font-weight:600}
+button:hover{background:var(--soft)}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button[type=submit],.link{text-align:center;display:block;width:100%;padding:14px;background:var(--accent);border:1px solid var(--ink);margin-top:15px;text-decoration:none}
+button[type=submit]:hover,.link:hover{background:#c9ef72}
+button:disabled{opacity:.7;cursor:wait}
+.link{background:white}
+.link[hidden],img[hidden]{display:none}
+aside,section{min-width:0}aside{background:#e1ebdf;border-radius:24px;display:flex;flex-direction:column;align-items:center;padding:clamp(20px,4vw,46px);text-align:center}
+aside small{letter-spacing:.16em;font-size:11px;text-transform:uppercase;margin-bottom:18px}
+img{width:100%;border-radius:10px;box-shadow:0 9px 20px #10251f10;aspect-ratio:1}
+#result{font-size:14px;margin-top:14px;overflow-wrap:anywhere}
+#status{color:#9e272c;margin:8px 0}
+footer{border-top:1px solid var(--line);font-size:13px;padding:18px 0 32px;color:#3b5a52}
+footer span:last-child{text-align:right}
+.hint{display:block;margin:6px 0;font-size:13px;color:#50655c}
+@media(max-width:820px){main{grid-template-columns:1fr;gap:28px;padding:24px 0}main,header,footer{max-width:540px}aside{padding:24px}.row{gap:5px}.row button{padding:11px 5px;font-size:14px}footer{align-items:flex-start;flex-direction:column}footer span:last-child{text-align:left}header small{font-size:12px}}
+</style>
+<header><strong>Daymark</strong><small>QR studio · Local AI</small></header>
+<main>
+<section>
+<h1>A little scenery<br>for every scan.</h1>
+<p>Turn a link or note into a QR print with a tiny, self-hosted image model.</p>
+<form>
+<label for="data">Link or text to encode</label>
+<input id="data" spellcheck="false" autocomplete="off" required maxlength="120" value="https://example.org" aria-describedby="limit">
+<span class="hint" id="limit">Up to 120 printable ASCII characters.</span>
+<fieldset>
+<legend>Choose a scene</legend>
+<div class="row" id="scenes">
+<button type="button">Peaks</button><button type="button">Waves</button>
+<button type="button" aria-pressed="true">Dunes</button><button type="button">City</button>
+</div>
+</fieldset>
+<label for="caption">Art prompt</label>
+<input id="caption" spellcheck="false" autocomplete="off" maxlength="120" required value="Mint dunes, sun on the left" aria-describedby="help">
+<span class="hint" id="help">Use a scene, a palette (dawn, mint, ember or night) and a sun position (left or right). Mix two palettes to blend them. Other words are ignored.</span>
+<button type="submit">Create QR print →</button>
+<div id="status" role="alert"></div>
+</form>
+</section>
+<aside>
+<small>Print preview</small>
+<img alt="Generated QR code" id="preview" hidden>
+<div id="result" aria-live="polite">Preparing a sample…</div>
+<a id="download" class="link" download="daymark.png" hidden>Download PNG ↓</a>
+</aside>
+</main>
+<footer><span>Processed by this server, with no external model calls.</span>
+<span>Scan your print on a phone before sharing.</span></footer>
+<script>
+const get=id=>document.getElementById(id)
+const form=document.querySelector('form'), caption=get('caption'), data=get('data')
+const preview=get('preview'), download=get('download'), result=get('result')
+const submit=form.querySelector('button[type=submit]')
+const buttons=[...get('scenes').querySelectorAll('button')]
+let previous, revision=0
+function changed(){
+  revision++
+  download.hidden=true
+  preview.hidden=true
+  result.textContent='Create a new print to see your edits.'
+  get('status').textContent=''
+  for(const button of buttons){
+    const words=caption.value.toLowerCase().match(/[a-z]+/g)||[]
+    button.setAttribute('aria-pressed',words.includes(button.textContent.toLowerCase()))
+  }
+}
+form.addEventListener('input',changed)
+for(const button of buttons){
+  button.onclick=()=>{
+    const scene=button.textContent.toLowerCase()
+    caption.value=scene+' '+caption.value.replace(/\b(peaks|waves|city|dunes)\b/gi,'').trim()
+    caption.value=caption.value.replace(/\s+/g,' ').trim().slice(0,120)
+    changed()
+  }
+}
+form.onsubmit=async e=>{
+  e.preventDefault()
+  const current=revision
+  submit.disabled=true
+  result.textContent='Painting…'
+  get('status').textContent=''
+  try{
+    const reply=await fetch('/render',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({caption:caption.value,data:data.value})})
+    if(!reply.ok){
+      const error=await reply.json()
+      throw new Error(typeof error.detail==='string'?error.detail:'Check the length of your inputs.')
+    }
+    const blob=await reply.blob()
+    if(current!==revision)return
+    if(previous)URL.revokeObjectURL(previous)
+    previous=URL.createObjectURL(blob)
+    preview.src=download.href=previous
+    await preview.decode()
+    if(current!==revision)return
+    preview.hidden=download.hidden=false
+    result.textContent=preview.naturalWidth+' × '+preview.naturalHeight+' px · PNG'
+  }catch(err){
+    if(current===revision){
+      get('status').textContent=err.message
+      preview.hidden=download.hidden=true
+      result.textContent='Unable to create a print.'
+    }
+  }finally{submit.disabled=false}
+}
+form.requestSubmit()
+</script>
+</html>

@@ -1,0 +1,14 @@
+prepare:
+  steps:
+    - name: Ensure Python 3.12 is available
+      command: command -v python3.12 || nix-env -iA nixpkgs.python312
+    - name: Install Daymark
+      command: python3.12 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt
+    - name: Check the model and QR output
+      command: OPENBLAS_NUM_THREADS=1 .venv/bin/python -m unittest -v
+test:
+  steps: []
+run:
+  steps:
+    - name: Serve Daymark
+      command: OPENBLAS_NUM_THREADS=1 .venv/bin/python -m uvicorn main:app --host 0.0.0.0 --port 3000 --workers 1

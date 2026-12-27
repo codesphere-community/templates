@@ -1,0 +1,11 @@
+{
+  "Workspace": "free",
+  "Links": {
+    "Tutorial": "https://github.com/zhaoziting733-bot/templates/blob/blog-keywords/blog-keywords/GUIDE.md",
+    "Apache Beam": "https://beam.apache.org/",
+    "n8n": "https://docs.n8n.io/"
+  },
+  "Categories": ["Application"],
+  "Contributors": ["zhaoziting733-bot"],
+  "Title": "Live blog keywords with Apache Beam, SQLite and n8n"
+}

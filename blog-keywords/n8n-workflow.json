@@ -1,0 +1,47 @@
+{
+  "name": "Send a published article to Beam",
+  "active": false,
+  "settings": { "executionOrder": "v1", "saveDataSuccessExecution": "none" },
+  "nodes": [
+    {
+      "id": "f1e704d3-8989-4576-9b89-4983b605fdbc",
+      "webhookId": "339b8f08-9447-456a-afd0-7f1e5500b95a",
+      "name": "Article published or edited",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "published-article",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "options": {}
+      }
+    },
+    {
+      "id": "7750a128-3f48-4f94-be86-c46dacc754b7",
+      "name": "Queue article in Beam",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [320, 0],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 2000,
+      "parameters": {
+        "method": "POST",
+        "url": "https://your-beam-workspace.example/posts",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ $json.body }}",
+        "options": { "timeout": 10000 }
+      }
+    }
+  ],
+  "connections": {
+    "Article published or edited": {
+      "main": [[{ "node": "Queue article in Beam", "type": "main", "index": 0 }]]
+    }
+  }
+}

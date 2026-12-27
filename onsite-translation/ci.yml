@@ -1,0 +1,12 @@
+prepare:
+  steps:
+    - name: Install the site and English-Spanish models
+      command: bash workspace.sh prepare
+test:
+  steps:
+    - name: Check rendering, caching and the local translator
+      command: bash workspace.sh test
+run:
+  steps:
+    - name: Serve translated pages on port 3000
+      command: bash workspace.sh run

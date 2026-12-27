@@ -1,0 +1,5 @@
+libretranslate==1.11.0
+gunicorn==23.0.0
+beautifulsoup4==4.9.3
+Flask==2.2.5
+chardet==5.2.0

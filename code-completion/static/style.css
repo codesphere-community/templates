@@ -1,0 +1,93 @@
+:root {
+  --ink: #192c45;
+  --slate: #50617b;
+  --blue: #1848c2;
+  --amber: #ffcb57;
+  --line: #cbd7e6;
+  --mono: Menlo, Consolas, "Liberation Mono", monospace;
+  font: 16px/1.5 "Avenir Next", "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: #edf2f8;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+header, main { width: min(1130px, 92%); margin: auto; }
+header, footer, .brand, .model, .toolbar, .position, .bar, .actions, #options {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+}
+header, footer, .position, .bar, .actions { justify-content: space-between; }
+header { padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+.brand { font-size: 1.6rem; font-weight: 750; letter-spacing: -.05em; }
+.model, .intro, footer, #feedback, #speed { color: var(--slate); }
+.model { font-size: .875rem; }
+.dot { width: .65rem; height: .65rem; border-radius: 50%; background: #bf7410; }
+.ready .dot { background: #118260; }
+h1 { font-size: clamp(2rem, 4.4vw, 3.4rem); letter-spacing: -.05em; line-height: 1.12; margin: clamp(2rem,6vh,4.8rem) 0 .65rem; }
+.intro { margin: 0 0 2.1rem; max-width: 70ch; font-size: 1.05rem; }
+.desk {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 28px #304a6812;
+}
+.edit, .review { display: grid; grid-template-rows: auto 1fr auto; min-width: 0; }
+.edit { background: var(--ink); color: white; }
+.toolbar, .bar { padding: 1rem 1.3rem; min-height: 74px; }
+.toolbar { background: #233a59; flex-wrap: wrap; }
+button, select { font: inherit; font-size: .9rem; cursor: pointer; color: inherit; min-height: 40px; }
+button { background: transparent; font-weight: 600; border: none; }
+select { background: transparent; border: 1px solid var(--line); padding: .4rem; border-radius: 5px; }
+.toolbar select { color-scheme: dark; border-color: #67809c; background: #233a59; max-width: 100%; }
+.toolbar label, .position { color: #c4d2e6; font-size: .875rem; }
+.quiet { padding: 0 .25rem; text-decoration: underline; text-underline-offset: 4px; }
+.quiet:hover { text-decoration-thickness: 2px; }
+#copy { margin-left: auto; }
+.source { display: grid; grid-template-columns: auto minmax(0, 1fr); height: clamp(240px, 41vh, 465px); padding: 1.6rem 0; }
+#lines, #code { font: 15px/1.75 var(--mono); margin: 0; padding: 0 1.1rem; border: 0; tab-size: 4; }
+#lines { overflow: hidden; text-align: right; border-right: 1px solid #3a536f; color: #95adc8; user-select: none; }
+#code { width: 100%; height: 100%; resize: none; color: #f1f6fa; background: transparent; caret-color: var(--amber); }
+#code::placeholder { color: #a9bed6; }
+#code::selection { background: #385890; }
+.position { padding: .45rem 1.35rem; border-top: 1px solid #3a536f; }
+.bar { border-bottom: 1px solid var(--line); }
+h2 { font-size: 1.2rem; margin: 0; }
+#speed, #feedback, footer { font-size: .875rem; }
+.preview { padding: 1.75rem 1.35rem; min-width: 0; }
+#context { font: .91rem/1.8 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+mark {
+  background: #ffe6a1; color: #422f0c;
+  box-shadow: inset 0 -2px 0 var(--amber);
+  padding: .18em .1em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+#feedback { margin: 1.6rem 0 0; }
+.actions { padding: 1rem 1.25rem; flex-wrap: wrap; }
+#options { font-size: .875rem; gap: .4rem; }
+.primary { background: var(--blue); color: white; padding: .7rem 1.25rem; border-radius: 7px; }
+.primary:hover { background: #13399a; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.edit :focus-visible { outline-color: var(--amber); }
+#code:focus { outline: 2px solid #7896b8; outline-offset: -2px; }
+button:disabled { opacity: .6; cursor: default; text-decoration: none; }
+footer { margin: 1.5rem 0 3rem; flex-wrap: wrap; }
+kbd { padding: .15rem .32rem; background: white; border: 1px solid var(--line); border-radius: 4px; }
+@media (max-width: 840px) {
+  .desk { grid-template-columns: 100%; }
+  .source { height: 230px; }
+  .bar { min-height: 0; }
+  .preview { padding-block: 1rem; }
+}
+@media (max-width: 510px) {
+  header { flex-wrap: wrap; }
+  .toolbar, .actions { padding: .8rem; gap: .5rem; }
+  .toolbar label { position: absolute; clip-path: inset(100%); }
+  #lines, #code { padding-inline: .65rem; font-size: 14px; }
+  .primary { flex: 1 1 120px; padding-inline: .55rem; }
+  .intro { margin-bottom: 1.3rem; }
+}

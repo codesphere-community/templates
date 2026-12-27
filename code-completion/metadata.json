@@ -1,0 +1,11 @@
+{
+  "Workspace": "boost",
+  "Links": {
+    "Guide": "https://github.com/zhaoziting733-bot/templates/blob/code-completion/code-completion/GUIDE.md",
+    "Model": "https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B",
+    "CI pipeline": "https://docs.codesphere.com/workspace-toolkit/deployment/configuring-ci-pipeline"
+  },
+  "Categories": ["Application", "AI"],
+  "Contributors": ["zhaoziting733-bot"],
+  "Title": "Splice — Self-hosted code completion"
+}

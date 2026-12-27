@@ -1,0 +1,12 @@
+prepare:
+  steps:
+    - name: Install CPU dependencies under the project root
+      command: bash setup.sh
+    - name: Test the API and run one real completion
+      command: .venv/bin/python -m unittest -v && .venv/bin/python smoke.py
+test:
+  steps: []
+run:
+  steps:
+    - name: Serve editor and model
+      command: HOST=0.0.0.0 PORT=3000 .venv/bin/python server.py

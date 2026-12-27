@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Splice · Code completion</title>
+  <link rel="icon" href="/static/mark.svg">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="/static/mark.svg" alt="" width="40" height="40">Splice</div>
+    <div class="model"><span class="dot"></span><span id="health">Checking model…</span></div>
+  </header>
+  <main>
+    <h1>Fill the gap in your code</h1>
+    <p class="intro">Place the cursor between two lines or select text to replace. Review the suggestion before inserting it.</p>
+    <div class="desk">
+      <section class="edit" aria-label="Code editor">
+        <div class="toolbar">
+          <label for="sample">Example</label>
+          <select id="sample">
+            <option value="area">Python · Rectangle area</option>
+            <option value="temp">Python · Temperature</option>
+            <option value="double">JavaScript · Double</option>
+            <option value="blank">Blank editor</option>
+          </select>
+          <button id="copy" class="quiet">Copy code</button>
+        </div>
+        <div class="source">
+          <pre id="lines" aria-hidden="true"></pre>
+          <textarea id="code" aria-label="Source code" aria-describedby="cursor"
+            placeholder="Paste a snippet, then position your cursor." spellcheck="false"
+            autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" maxlength="12000"></textarea>
+        </div>
+        <div class="position">
+          <span id="cursor"></span>
+          <button id="undo" class="quiet" disabled>Undo insert</button>
+        </div>
+      </section>
+      <section class="review" aria-labelledby="review-heading">
+        <div class="bar"><h2 id="review-heading">Preview</h2><span id="speed"></span></div>
+        <div class="preview">
+          <pre id="context"><span id="before"></span><mark id="middle"></mark><span id="after"></span></pre>
+          <p id="feedback" role="status" aria-live="polite"></p>
+        </div>
+        <div class="actions">
+          <div id="options">
+            <label for="limit">Up to</label>
+            <select id="limit">
+              <option value="16">16 tokens</option><option value="32" selected>32 tokens</option>
+              <option value="64">64 tokens</option>
+            </select>
+          </div>
+          <button id="discard" class="quiet" hidden>Discard</button>
+          <button id="suggest" class="primary">Suggest code</button>
+          <button id="insert" class="primary" hidden>Insert code</button>
+        </div>
+      </section>
+    </div>
+    <footer>
+      <span>Only this workspace receives your snippet. Keep secrets out.</span>
+      <span><kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>Enter</kbd> Suggest or insert <kbd>Esc</kbd> Discard</span>
+    </footer>
+  </main>
+</body>
+</html>

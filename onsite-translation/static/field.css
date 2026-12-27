@@ -1,0 +1,35 @@
+* { box-sizing: border-box }
+:root { color: #101c35; background: #f8faff; font-family: "Avenir Next", "Segoe UI", sans-serif }
+body { margin: 0 auto; padding: 0 clamp(1rem, 5vw, 5rem); max-width: 86rem }
+a { color: #214cb8; text-underline-offset: .22em }
+a:focus-visible { outline: 3px solid #ca512b; outline-offset: 5px }
+header, footer, figcaption, nav, .brand { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .7rem }
+header { padding-block: clamp(1rem, 3vw, 2.2rem) }
+.brand { font-size: clamp(1.2rem, 3vw, 1.6rem); font-weight: 750; letter-spacing: -.045em; color: inherit; text-decoration: none; gap: .35em }
+.brand span { height: .95em; width: 1.25em; background: linear-gradient(#e06c44 0 60%, transparent 60% 70%, #214cb8 70% 82%, transparent 82% 90%, #214cb8 90%); border-radius: 80% 80% 0 0 }
+nav { gap: .125rem; background: #e1eaff; padding: .2rem; border-radius: 2rem; font-size: .95rem }
+nav a { color: #13326f; padding: .65em .95em; border-radius: 2rem; text-decoration: none; font-weight: 600 }
+nav a:hover { text-decoration: underline }
+nav [aria-current] { color: white; background: #183c90 }
+.intro { margin: clamp(2rem, 5vw, 4rem) auto 2.3rem; text-align: center }
+h1, h2 { text-wrap: balance; font-weight: 500 }
+h1 { font: 500 clamp(2.7rem, 7.4vw, 6.6rem)/1 Georgia, serif; letter-spacing: -.065em; margin: 0 auto; max-width: 19ch }
+.intro p { color: #4b5e82; font-size: clamp(1.1rem, 2vw, 1.45rem); line-height: 1.5; margin: 1.2rem auto .7rem; max-width: 50ch; text-wrap: pretty }
+[data-compare] { display: inline-block; padding: .5rem 0 }
+figure { margin: 0 }
+img { display: block; width: 100%; height: auto; border-radius: .5rem }
+figcaption { color: #4b5e82; margin-top: .7rem; font-size: .9rem; font-variant-numeric: tabular-nums }
+.prose { max-width: 40rem; margin: 3rem auto 5rem }
+.prose p { margin: 1em auto; font: 1.27rem/1.7 Georgia, serif }
+h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 650; margin-block: 1.6em .5em; letter-spacing: -.04em }
+.source { display: block; max-width: 40rem; margin: 0 auto 1.3rem; padding-inline-start: .9rem; border-inline-start: 3px solid #a1b7ed; text-align: left; color: #445779; font-size: 1rem; line-height: 1.55 }
+footer { color: #4b5e82; border-top: 1px solid #cdd8ef; padding: 1.7rem 0 }
+@media (max-width: 35rem) {
+  nav { font-size: .86rem }
+  nav a { padding: .75em .6em }
+  .brand { font-size: 1.12rem }
+  .prose { margin-block: 2rem 3rem }
+  .prose p { font-size: 1.14rem }
+  img { min-height: 14rem; object-fit: cover; object-position: 66% center }
+  figcaption { font-size: .8rem }
+}

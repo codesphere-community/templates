@@ -1,0 +1,14 @@
+{
+  "Workspace": "boost",
+  "Links": {
+    "Blog post": "https://github.com/zhaoziting733-bot/templates/blob/onsite-translation/onsite-translation/GUIDE.md",
+    "LibreTranslate": "https://github.com/LibreTranslate/LibreTranslate"
+  },
+  "Categories": [
+    "Application"
+  ],
+  "Contributors": [
+    "zhaoziting733-bot"
+  ],
+  "Title": "On-site translation with LibreTranslate"
+}

@@ -1,0 +1,37 @@
+* { box-sizing:border-box }
+:root { --ink:#201d1b; --paper:#faf7ee; --red:#bd3e1c }
+body { margin:0 auto; max-width:1370px; padding:0 5vw 30px; background:var(--paper); color:var(--ink); font:16px/1.45 system-ui,sans-serif }
+header,header a,figcaption,.sheet div,button,label { display:flex; align-items:center; justify-content:space-between; gap:12px }
+header { padding:22px 0; border-bottom:1px solid var(--ink) }
+header a { font:bold 27px Georgia,serif; text-decoration:none; letter-spacing:-1px }
+svg { width:25px; fill:var(--red) }
+header span,.sheet span,.privacy,small { color:#635f55; font-size:13px; font-weight:normal }
+main { display:grid; grid-template-columns:4fr 5fr; gap:8vw; margin-top:clamp(28px,5vw,70px); align-items:center }
+h1 { font:normal clamp(58px,6.5vw,92px)/.91 Georgia,serif; letter-spacing:-.055em; margin:0 }
+em { color:var(--red) }
+p { max-width:40ch; margin:18px 0 26px }
+label { font-weight:600; font-size:14px; margin:14px 0 6px }
+input,textarea,button { display:block; border-radius:3px; color:inherit; font:inherit; padding:11px 14px; width:100%; border:1px solid #a6a192; background:#fffef8 }
+textarea { resize:vertical }
+button { display:flex; cursor:pointer; font-weight:600; margin-top:20px; padding:13px 18px; border:none; background:var(--red); color:white }
+button:hover { background:#923118 }
+button:disabled { cursor:progress; opacity:.68 }
+button span { font-size:21px; line-height:1 }
+:focus-visible { outline:3px solid #175ba6; outline-offset:3px }
+.privacy { max-width:100%; margin:12px 0 }
+figure { margin:0; min-width:0 }
+.mat { background:#a9b9a4; background-image:repeating-linear-gradient(122deg,#fff1 0 1px,transparent 1px 5px); padding:14% 16%; display:grid; place-items:center }
+.sheet { width:100%; padding:4%; background:white; box-shadow:2px 5px 8px #20291426,10px 19px 29px #30251626; transform:rotate(3deg) }
+.sheet img { display:block; width:100%; aspect-ratio:1 }
+.sheet div { padding:4% 4% 1%; border-top:1px solid; font:20px Georgia,serif; letter-spacing:-.03em }
+.sheet span { font:12px monospace }
+figcaption { padding-top:15px; font-size:14px }
+a { color:inherit; text-underline-offset:4px; font-weight:600; white-space:nowrap }
+#status { overflow-wrap:anywhere }
+@media(max-width:750px) {
+  main { grid-template-columns:1fr; gap:22px }
+  body { max-width:560px }
+  header span { font-size:11px; max-width:115px; text-align:right }
+  .mat { padding:12% }
+}
+@media(max-width:370px) { .sheet div { font-size:17px } .sheet span { font-size:10px } }

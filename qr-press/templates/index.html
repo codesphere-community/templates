@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>QR Press · Illustrated QR codes</title>
+  <link rel="stylesheet" href="/static/press.css">
+  <script src="/static/press.js" defer></script>
+</head>
+<body>
+  <header>
+    <a href="/" aria-label="QR Press home"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M0 0h12v12H0zM16 0h12v12H16zM0 16h12v12H0zM16 16h6v6h-6zM22 22h6v6h-6z"/></svg> QR Press</a>
+    <span>Stable Diffusion 1.5 · Self-hosted</span>
+  </header>
+  <main>
+    <section>
+      <h1>Print a little<br><em>picture.</em></h1>
+      <p>Turn a link and a short description into a scannable illustration.</p>
+      <form id="studio">
+        <label for="url">Destination</label>
+        <input id="url" name="url" type="url" maxlength="240" value="https://codesphere.com/" required spellcheck="false">
+        <label for="prompt">Artwork</label>
+        <textarea id="prompt" name="prompt" rows="3" maxlength="180" required>Japanese woodblock print of an orange sun over blue ocean waves, indigo ink and ivory paper</textarea>
+        <label for="seed">Seed <small>Leave blank to shuffle</small></label>
+        <input id="seed" name="seed" type="number" min="0" max="2147483647" placeholder="Random">
+        <button id="make" type="submit">Create print <span>↗</span></button>
+      </form>
+      <p class="privacy">Your link stays out of the model. The server never visits it.</p>
+    </section>
+    <figure>
+      <div class="mat">
+        <div class="sheet">
+          <img id="print" src="/static/sample.png" alt="Example QR code pointing to codesphere.com">
+          <div><b>QR Press</b><span id="edition">Sample print</span></div>
+        </div>
+      </div>
+      <figcaption>
+        <span role="status" id="status">Example · codesphere.com</span>
+        <a id="download" href="/static/sample.png" download="qr-press.png">Save PNG ↓</a>
+      </figcaption>
+    </figure>
+  </main>
+</body>
+</html>

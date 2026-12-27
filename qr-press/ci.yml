@@ -1,0 +1,12 @@
+prepare:
+  steps:
+    - name: Install the CUDA build and prepare the model
+      command: bash setup.sh
+test:
+  steps:
+    - name: Verify URL handling and run a local GPU print
+      command: .venv/bin/python -m unittest -v && HF_HUB_OFFLINE=1 .venv/bin/python smoke.py
+run:
+  steps:
+    - name: Start QR Press on port 3000
+      command: HF_HUB_OFFLINE=1 .venv/bin/python app.py

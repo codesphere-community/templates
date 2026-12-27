@@ -1,0 +1,9 @@
+{
+  "Workspace": "GPU",
+  "Links": {
+    "Guide": "https://github.com/zhaoziting733-bot/templates/blob/qr-press/qr-press/GUIDE.md"
+  },
+  "Categories": ["Application", "AI"],
+  "Contributors": ["zhaoziting733-bot"],
+  "Title": "QR Press — illustrated QR codes checked at two sizes"
+}
